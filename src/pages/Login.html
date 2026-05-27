@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login — Error 500 Internal Server Bar">
+  <meta name="author" content="Julian Forero Villa">
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+  <link rel="stylesheet" href="/src/styles/auth.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>Login — Error 500 Bar</title>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- ── Panel izquierdo ─────────────────── -->
+    <div class="auth-brand">
+      <h1 class="auth-brand-title">
+        <span class="word-error">Error</span>
+        <span class="word-code">500</span>
+      </h1>
+      <div class="auth-brand-divider"></div>
+      <p class="auth-brand-sub">Internal Server Bar</p>
+      <p class="auth-brand-quote">
+        "The only place where an internal error<br>is a reason to celebrate."
+      </p>
+    </div>
+
+    <!-- ── Panel derecho — formulario ─────── -->
+    <div class="auth-form-panel">
+
+      <div class="auth-form-header">
+        <h1>Welcome back 👋</h1>
+        <p>Enter your credentials to continue</p>
+      </div>
+      <div class="auth-divider"></div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@email.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <span class="field-error" id="emailError">Please enter a valid email address.</span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+          <span class="field-error" id="passwordError">Password is required.</span>
+          <div class="field-meta">
+            <a href="#" class="link-subtle">Forgot your password?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth" id="loginBtn">
+          Sign in &nbsp;→
+        </button>
+
+      </form>
+
+      <div class="auth-separator"><span>or</span></div>
+
+      <button class="btn-google" type="button">
+        🌐 &nbsp; Continue with Google
+      </button>
+
+      <p class="auth-form-footer">
+        Don't have an account?
+        <a href="/src/pages/Register.html">Create one here</a>
+      </p>
+
+      <div class="auth-admin-note">
+        🔐 &nbsp; Admin access is available through this form
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/src/js/navbar.js"></script>
+  <script src="/src/js/easterEgg.js"></script>
+  <script type="module" src="/src/js/login.js"></script>
+
+</body>
+</html>

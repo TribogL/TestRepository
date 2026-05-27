@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>⚠️ DEV NAV — Error 500</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Consolas', monospace;
+      background: var(--near-black);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 2.5rem;
+    }
+
+    .dev-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(163,61,47,.3);
+    }
+
+    .dev-badge {
+      padding: 0.3rem 0.75rem;
+      background: rgba(163,61,47,.2);
+      border: 1px solid rgba(163,61,47,.4);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--copper);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      flex-shrink: 0;
+    }
+
+    .dev-header h1 {
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .dev-header p {
+      font-size: 0.72rem;
+      color: rgba(242,232,213,.3);
+      margin-top: 0.2rem;
+    }
+
+    .dev-warning {
+      padding: 0.85rem 1rem;
+      background: rgba(163,61,47,.08);
+      border: 1px solid rgba(163,61,47,.2);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: rgba(163,61,47,.8);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Role switcher */
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: #0A0604;
+      border: 1px solid rgba(242,232,213,.06);
+      border-radius: 4px;
+    }
+
+    .role-switcher label {
+      font-size: 0.72rem;
+      color: rgba(242,232,213,.35);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .role-btn {
+      padding: 0.3rem 0.85rem;
+      font-family: 'Consolas', monospace;
+      font-size: 0.78rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid rgba(242,232,213,.1);
+      background: transparent;
+      color: rgba(242,232,213,.45);
+      transition: all .15s;
+    }
+
+    .role-btn:hover    { border-color: rgba(242,232,213,.25); color: var(--cream); }
+    .role-btn.active   { background: var(--gold); color: var(--near-black); border-color: var(--gold); }
+    .role-btn.active.staff { background: #5B7FD4; border-color: #5B7FD4; color: #fff; }
+
+    /* Nav grid */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: rgba(242,232,213,.05);
+      margin-bottom: 2rem;
+    }
+
+    .dev-group {
+      background: #0A0604;
+      padding: 1.25rem;
+    }
+
+    .dev-group-title {
+      font-size: 0.65rem;
+      color: rgba(242,232,213,.25);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dev-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(242,232,213,.06);
+    }
+
+    .dev-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.65rem;
+      margin-bottom: 0.3rem;
+      background: #111008;
+      border: 1px solid rgba(242,232,213,.05);
+      border-radius: 3px;
+      text-decoration: none;
+      color: rgba(242,232,213,.6);
+      font-size: 0.82rem;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+
+    .dev-link:hover {
+      border-color: rgba(245,166,35,.25);
+      color: var(--cream);
+      background: #181208;
+    }
+
+    .dev-link:last-child { margin-bottom: 0; }
+
+    .dev-link .link-icon { font-size: 0.9rem; }
+
+    .dev-link .link-path {
+      font-size: 0.68rem;
+      color: rgba(242,232,213,.2);
+      font-family: 'Consolas', monospace;
+    }
+
+    .dev-link .link-main {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Status dot */
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4A9E4A;
+      flex-shrink: 0;
+    }
+
+    .status-dot.wip { background: #C8843A; }
+
+    /* Footer note */
+    .dev-footer {
+      font-size: 0.72rem;
+      color: rgba(242,232,213,.2);
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(242,232,213,.04);
+      line-height: 1.7;
+    }
+
+    .dev-footer strong { color: var(--copper); }
+  </style>
+</head>
+
+<body>
+
+  <div class="dev-header">
+    <div>
+      <div class="dev-badge">⚠️ Dev only</div>
+    </div>
+    <div>
+      <h1>Error 500 — Dev Navigation</h1>
+      <p>Temporary backdoor · Remove before production deployment</p>
+    </div>
+  </div>
+
+  <div class="dev-warning">
+    ⚠️ This page bypasses authentication for development purposes.
+    <strong>Delete <code>_dev.html</code> before deploying to production.</strong>
+    It should never be linked from any public page.
+  </div>
+
+  <!-- Role switcher — sets mockAdmin.role in adminDashboard.js -->
+  <div class="role-switcher">
+    <label>Preview as:</label>
+    <button class="role-btn active" onclick="setRole('user', this)">👤 User</button>
+    <button class="role-btn" onclick="setRole('staff', this)">🔧 Staff</button>
+    <button class="role-btn" onclick="setRole('admin', this)">🔐 Admin</button>
+    <span id="roleNote" style="font-size:.72rem;color:rgba(242,232,213,.25);margin-left:.5rem"></span>
+  </div>
+
+  <div class="dev-grid">
+
+    <!-- Public -->
+    <div class="dev-group">
+      <div class="dev-group-title">Public pages</div>
+      <a href="/index.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">🏠</span> Home
+        </div>
+        <span class="link-path">/index.html</span>
+      </a>
+      <a href="/src/pages/products.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">🍺</span> Products
+        </div>
+        <span class="link-path">/products.html</span>
+      </a>
+      <a href="/src/pages/events.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">📅</span> Events
+        </div>
+        <span class="link-path">/events.html</span>
+      </a>
+      <a href="/src/pages/aboutUs.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">ℹ️</span> About Us
+        </div>
+        <span class="link-path">/aboutUs.html</span>
+      </a>
+      <a href="/src/pages/Reserve.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">🪑</span> Reserve
+        </div>
+        <span class="link-path">/Reserve.html</span>
+      </a>
+    </div>
+
+    <!-- Auth -->
+    <div class="dev-group">
+      <div class="dev-group-title">Auth</div>
+      <a href="/src/pages/Login.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">🔐</span> Login
+        </div>
+        <span class="link-path">/Login.html</span>
+      </a>
+      <a href="/src/pages/Register.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">📝</span> Register
+        </div>
+        <span class="link-path">/Register.html</span>
+      </a>
+    </div>
+
+    <!-- Dashboards -->
+    <div class="dev-group">
+      <div class="dev-group-title">Dashboards</div>
+      <a href="/src/pages/userDashboard.html" class="dev-link" id="linkUserDash">
+        <div class="link-main">
+          <span class="link-icon">👤</span> User Dashboard
+        </div>
+        <span class="link-path">/userDashboard.html</span>
+      </a>
+      <a href="/src/pages/adminDashboard.html" class="dev-link" id="linkAdminDash">
+        <div class="link-main">
+          <span class="link-icon">📊</span> Admin Dashboard
+          <span class="status-dot wip" title="Role: Admin or Staff"></span>
+        </div>
+        <span class="link-path">/adminDashboard.html</span>
+      </a>
+    </div>
+
+    <!-- Utility -->
+    <div class="dev-group">
+      <div class="dev-group-title">Utility</div>
+      <a href="/src/pages/404.html" class="dev-link">
+        <div class="link-main">
+          <span class="link-icon">🚫</span> 404 Page
+        </div>
+        <span class="link-path">/404.html</span>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="dev-footer">
+    <strong>⚠️ Remember to delete this file before going live.</strong><br>
+    To simulate roles: change <code>mockAdmin.role</code> in
+    <code>/src/js/adminDashboard.js</code> to <code>'admin'</code> or <code>'staff'</code>.
+  </div>
+
+  <script>
+    /* Persist role selection in localStorage for convenience */
+    const stored = localStorage.getItem('_dev_role') || 'user';
+    highlightRole(stored);
+
+    function setRole(role, btn) {
+      localStorage.setItem('_dev_role', role);
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (role === 'staff') btn.classList.add('staff');
+      highlightRole(role);
+    }
+
+    function highlightRole(role) {
+      const note = document.getElementById('roleNote');
+      const msgs = {
+        user : 'Will open userDashboard.html',
+        staff: 'Open adminDashboard.html — Staff view (limited)',
+        admin: 'Open adminDashboard.html — Full access',
+      };
+      note.textContent = msgs[role] || '';
+
+      /* Highlight the relevant dashboard link */
+      document.getElementById('linkUserDash').style.borderColor  =
+        role === 'user'  ? 'rgba(245,166,35,.4)' : '';
+      document.getElementById('linkAdminDash').style.borderColor =
+        role !== 'user'  ? 'rgba(245,166,35,.4)' : '';
+    }
+  </script>
+
+</body>
+</html>

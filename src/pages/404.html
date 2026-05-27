@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="404 — Page not found · Error 500 Bar">
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>404 — Error 500 Bar</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Consolas', monospace;
+      background: var(--near-black);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── MAIN ────────────────────────────── */
+    .not-found {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background orbs */
+    .not-found::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(163,61,47,.07) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .not-found::after {
+      content: '';
+      position: absolute;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,.05) 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      pointer-events: none;
+    }
+
+    /* ── TERMINAL WINDOW ─────────────────── */
+    .terminal {
+      background: #0A0604;
+      border: 1px solid rgba(242,232,213,.08);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 580px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 24px 64px rgba(0,0,0,.5);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: #141008;
+      border-bottom: 1px solid rgba(242,232,213,.06);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .terminal-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot:nth-child(1) { background: #FF5F57; }
+    .terminal-dot:nth-child(2) { background: #FEBC2E; }
+    .terminal-dot:nth-child(3) { background: #28CA41; }
+
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(242,232,213,.25);
+      letter-spacing: .06em;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    .t-line { display: flex; gap: 0.5rem; }
+
+    .t-prompt { color: var(--copper); flex-shrink: 0; }
+    .t-cmd    { color: var(--cream); }
+    .t-out    { color: rgba(242,232,213,.45); padding-left: 1.2rem; }
+    .t-error  { color: var(--copper); padding-left: 1.2rem; }
+    .t-gold   { color: var(--gold); padding-left: 1.2rem; }
+    .t-blank  { height: 0.6rem; }
+
+    /* Blinking cursor */
+    .cursor {
+      display: inline-block;
+      width: 8px; height: 1em;
+      background: var(--gold);
+      vertical-align: text-bottom;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── ERROR CODE ──────────────────────── */
+    .error-code {
+      font-size: clamp(5rem, 15vw, 9rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .error-label {
+      font-size: 0.75rem;
+      color: rgba(242,232,213,.3);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ACTIONS ─────────────────────────── */
+    .not-found-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-home {
+      padding: 0.7rem 1.75rem;
+      background: var(--gold);
+      color: var(--near-black);
+      font-family: 'Consolas', monospace;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-home:hover  { background: #e09620; }
+    .btn-home:active { transform: scale(.97); }
+
+    .btn-back {
+      padding: 0.7rem 1.75rem;
+      background: transparent;
+      color: rgba(242,232,213,.5);
+      font-family: 'Consolas', monospace;
+      font-size: 0.875rem;
+      border: 1px solid rgba(242,232,213,.12);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .btn-back:hover {
+      border-color: rgba(242,232,213,.28);
+      color: var(--cream);
+    }
+
+    /* ── FOOTER ──────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.72rem;
+      color: rgba(242,232,213,.18);
+      border-top: 1px solid rgba(242,232,213,.04);
+    }
+
+    /* ── RESPONSIVE ──────────────────────── */
+    @media (max-width: 480px) {
+      .terminal-body { padding: 1rem; font-size: 0.8rem; }
+      .error-code    { font-size: 5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <main class="not-found">
+
+    <div class="error-code">404</div>
+    <div class="error-label">Page not found</div>
+
+    <!-- Terminal window -->
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot"></div>
+        <div class="terminal-dot"></div>
+        <div class="terminal-dot"></div>
+        <span class="terminal-title">bash — error500bar.com</span>
+      </div>
+      <div class="terminal-body">
+
+        <div class="t-line">
+          <span class="t-prompt">user@error500:~$</span>
+          <span class="t-cmd">GET <span id="requestedPath">/this-page</span></span>
+        </div>
+        <div class="t-blank"></div>
+
+        <div class="t-error">Error 404: Not Found</div>
+        <div class="t-out">The page you requested does not exist on this server.</div>
+        <div class="t-blank"></div>
+
+        <div class="t-line">
+          <span class="t-prompt">user@error500:~$</span>
+          <span class="t-cmd">suggest --fix</span>
+        </div>
+        <div class="t-blank"></div>
+
+        <div class="t-gold">→  Maybe you mistyped the URL?</div>
+        <div class="t-gold">→  The page may have moved or been deleted.</div>
+        <div class="t-gold">→  Head back home and try again.</div>
+        <div class="t-blank"></div>
+
+        <div class="t-line">
+          <span class="t-prompt">user@error500:~$</span>
+          <span class="t-cmd"><span class="cursor"></span></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="not-found-actions">
+      <a href="/index.html" class="btn-home">← Go home</a>
+      <a href="javascript:history.back()" class="btn-back">Go back</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Error 500 Bar · Medellín, Colombia</p>
+  </footer>
+
+  <script src="/src/js/navbar.js"></script>
+  <script>
+    /* Show the requested path in the terminal */
+    document.getElementById('requestedPath').textContent =
+      location.pathname || '/unknown';
+  </script>
+
+</body>
+</html>

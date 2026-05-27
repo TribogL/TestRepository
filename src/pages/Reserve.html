@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table at Error 500 — Internal Server Bar, Medellín.">
+  <meta name="author" content="Julian Forero Villa">
+  <meta name="robots" content="index, follow">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+  <link rel="stylesheet" href="/src/styles/reserve.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>Reserve a Table — Error 500 Bar</title>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <main>
+
+    <!-- ── PAGE HEADER ─────────────────────── -->
+    <div class="reserve-header">
+      <span class="section-tag">Reservations</span>
+      <h1>Reserve your table</h1>
+      <p>Book in advance and guarantee your spot. We'll confirm within 2 hours.</p>
+    </div>
+
+    <!-- ── MAIN LAYOUT ─────────────────────── -->
+    <div class="reserve-layout">
+
+      <!-- ── FORM ──────────────────────────── -->
+      <div class="reserve-form-panel" id="reserveFormWrapper">
+
+        <div class="form-panel-header">
+          <span>🪑</span>
+          <h2>Reservation details</h2>
+        </div>
+
+        <form class="reserve-form" id="reserveForm" novalidate>
+
+          <!-- Name + Phone -->
+          <div class="field-row">
+            <div class="field">
+              <label for="resName">Full name</label>
+              <input
+                type="text"
+                id="resName"
+                name="name"
+                placeholder="e.g. Andrés Martínez"
+                autocomplete="name"
+              >
+              <span class="field-error" id="resNameError">Name is required.</span>
+            </div>
+            <div class="field">
+              <label for="resPhone">Phone / WhatsApp</label>
+              <input
+                type="tel"
+                id="resPhone"
+                name="phone"
+                placeholder="+57 300 000 0000"
+                autocomplete="tel"
+              >
+              <span class="field-error" id="resPhoneError">Enter a valid phone number.</span>
+            </div>
+          </div>
+
+          <!-- Date + Time -->
+          <div class="field-row">
+            <div class="field">
+              <label for="resDate">Date</label>
+              <input
+                type="date"
+                id="resDate"
+                name="date"
+              >
+              <span class="field-error" id="resDateError">Please select a date.</span>
+            </div>
+            <div class="field">
+              <label for="resTime">Time</label>
+              <div class="select-wrap">
+                <select id="resTime" name="time">
+                  <option value="" disabled selected>Select time</option>
+                  <option value="4:00 PM">4:00 PM</option>
+                  <option value="4:30 PM">4:30 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="5:30 PM">5:30 PM</option>
+                  <option value="6:00 PM">6:00 PM</option>
+                  <option value="6:30 PM">6:30 PM</option>
+                  <option value="7:00 PM">7:00 PM</option>
+                  <option value="7:30 PM">7:30 PM</option>
+                  <option value="8:00 PM">8:00 PM</option>
+                  <option value="8:30 PM">8:30 PM</option>
+                  <option value="9:00 PM">9:00 PM</option>
+                  <option value="9:30 PM">9:30 PM</option>
+                  <option value="10:00 PM">10:00 PM</option>
+                  <option value="10:30 PM">10:30 PM</option>
+                  <option value="11:00 PM">11:00 PM</option>
+                </select>
+              </div>
+              <span class="field-error" id="resTimeError">Please select a time.</span>
+            </div>
+          </div>
+
+          <!-- Guests -->
+          <div class="field">
+            <label for="resGuests">Number of guests</label>
+            <input
+              type="number"
+              id="resGuests"
+              name="guests"
+              placeholder="e.g. 4"
+              min="1"
+              max="20"
+            >
+            <span class="field-error" id="resGuestsError">Enter a number between 1 and 20.</span>
+          </div>
+
+          <!-- Section -->
+          <div class="field">
+            <label>Section of the venue</label>
+            <div class="section-selector">
+
+              <div class="section-option">
+                <input type="radio" id="secSalon" name="section" value="Salon">
+                <label for="secSalon">
+                  <span class="section-icon">🛋️</span>
+                  <span>Salon</span>
+                  <span class="section-cap">Up to 8</span>
+                </label>
+              </div>
+
+              <div class="section-option">
+                <input type="radio" id="secTerraza" name="section" value="Terraza">
+                <label for="secTerraza">
+                  <span class="section-icon">🌿</span>
+                  <span>Terraza</span>
+                  <span class="section-cap">Up to 12</span>
+                </label>
+              </div>
+
+              <div class="section-option">
+                <input type="radio" id="secBarra" name="section" value="Barra">
+                <label for="secBarra">
+                  <span class="section-icon">🍺</span>
+                  <span>Barra</span>
+                  <span class="section-cap">Up to 6</span>
+                </label>
+              </div>
+
+            </div>
+            <span class="field-error" id="resSectionError">Please select a section.</span>
+          </div>
+
+          <!-- Special note -->
+          <div class="field">
+            <label for="resNote">
+              Special note
+              <span style="opacity:.35; font-weight:300"> (optional)</span>
+            </label>
+            <textarea
+              id="resNote"
+              name="note"
+              placeholder="Allergies, celebrations, accessibility needs, specific preferences…"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-reserve" id="reserveBtn">
+            Request reservation &nbsp;→
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ── INFO PANEL ─────────────────────── -->
+      <aside class="reserve-info-panel" aria-label="Venue information">
+
+        <!-- Hours -->
+        <div class="info-card">
+          <div class="info-card-title">
+            <span>🕐</span> Opening hours
+          </div>
+          <ul class="hours-list">
+            <li>
+              <span>Mon – Thu</span>
+              <span>4:00 PM – 1:00 AM</span>
+            </li>
+            <li>
+              <span>Friday</span>
+              <span>4:00 PM – 3:00 AM</span>
+            </li>
+            <li>
+              <span>Saturday</span>
+              <span>2:00 PM – 3:00 AM</span>
+            </li>
+            <li>
+              <span>Sunday</span>
+              <span>2:00 PM – 12:00 AM</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Capacity -->
+        <div class="info-card">
+          <div class="info-card-title">
+            <span>👥</span> Venue capacity
+          </div>
+          <div class="capacity-grid">
+            <div class="capacity-item">
+              <span class="cap-icon">🛋️</span>
+              <span class="cap-name">Salon</span>
+              <span class="cap-count">8</span>
+            </div>
+            <div class="capacity-item">
+              <span class="cap-icon">🌿</span>
+              <span class="cap-name">Terraza</span>
+              <span class="cap-count">12</span>
+            </div>
+            <div class="capacity-item">
+              <span class="cap-icon">🍺</span>
+              <span class="cap-name">Barra</span>
+              <span class="cap-count">6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Policies -->
+        <div class="info-card">
+          <div class="info-card-title">
+            <span>📋</span> Policies
+          </div>
+          <ul class="policy-list">
+            <li>Reservations are held for 15 minutes past the booked time.</li>
+            <li>Groups of 8 or more require a 48h advance booking.</li>
+            <li>We'll confirm via WhatsApp within 2 hours of your request.</li>
+            <li>Cancellations must be made at least 2 hours before the booking.</li>
+            <li>Paid events require ticket purchase through the Products page.</li>
+            <li>Minimum age for entry is 18 years.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Error 500 Bar · Medellín, Colombia</p>
+  </footer>
+
+  <script src="/src/js/navbar.js"></script>
+  <script src="/src/js/easterEgg.js"></script>
+  <script src="/src/js/reserve.js"></script>
+
+</body>
+</html>

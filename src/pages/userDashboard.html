@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Account — Error 500 Bar">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Julian Forero Villa">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+  <link rel="stylesheet" href="/src/styles/dashboardshared.css">
+  <link rel="stylesheet" href="/src/styles/userDashboard.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>My Account — Error 500 Bar</title>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- ── SIDEBAR ──────────────────────── -->
+    <aside class="dash-sidebar">
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="profileInitials">AM</div>
+        <div class="profile-name"   id="profileName">Andrés Martínez</div>
+        <div class="profile-since"  id="profileSince">Member since Mar 2024</div>
+        <div class="profile-lp"     id="profileLp">🏆 320 LP</div>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="#" data-section="sec-orders">
+            <span class="nav-icon">📦</span> My Orders
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-reservations">
+            <span class="nav-icon">🪑</span> My Reservations
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-events">
+            <span class="nav-icon">📅</span> My Events
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-rewards">
+            <span class="nav-icon">🏆</span> Rewards LP
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-config">
+            <span class="nav-icon">⚙️</span> Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-logout">
+        <a href="/src/pages/Login.html">
+          <span class="nav-icon">🚪</span> Sign out
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ─────────────────────────── -->
+    <main class="dash-main">
+
+      <!-- ── ORDERS ──────────────────────── -->
+      <section class="dash-section" id="sec-orders">
+
+        <div class="section-head">
+          <h2>My Orders</h2>
+          <p>Your full purchase history at Error 500.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-n" id="statOrders">—</div>
+            <div class="stat-l">Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-n" id="statReserves">—</div>
+            <div class="stat-l">Reservations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-n" id="statLp">—</div>
+            <div class="stat-l">LP Balance</div>
+          </div>
+        </div>
+
+        <!-- LP progress bar -->
+        <div class="lp-bar-wrap">
+          <div class="lp-bar-top">
+            <span>Loyalty progress</span>
+            <span id="lpBarLabel">— / 1,000,000 LP</span>
+          </div>
+          <div class="lp-bar-track">
+            <div class="lp-bar-fill" id="lpBarFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Upcoming reservation -->
+        <div class="upcoming-block" id="upcomingReserve" style="display:none"></div>
+
+        <!-- Orders table -->
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Product</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── RESERVATIONS ─────────────────── -->
+      <section class="dash-section" id="sec-reservations">
+
+        <div class="section-head">
+          <h2>My Reservations</h2>
+          <p>Your table bookings at Error 500.</p>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Guests</th>
+                <th>Section</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reservesBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <a href="/src/pages/Reserve.html"
+             style="font-size:.875rem;color:var(--gold);text-decoration:none">
+            + Book a new table →
+          </a>
+        </div>
+
+      </section>
+
+      <!-- ── EVENTS ──────────────────────── -->
+      <section class="dash-section" id="sec-events">
+
+        <div class="section-head">
+          <h2>My Events</h2>
+          <p>Tickets you've purchased for Error 500 events.</p>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Price</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <a href="/src/pages/events.html"
+             style="font-size:.875rem;color:var(--gold);text-decoration:none">
+            Browse upcoming events →
+          </a>
+        </div>
+
+      </section>
+
+      <!-- ── REWARDS LP ───────────────────── -->
+      <section class="dash-section" id="sec-rewards">
+
+        <div class="section-head">
+          <h2>Rewards LP</h2>
+          <p>Redeem your loyalty points for products and benefits.</p>
+        </div>
+
+        <!-- Current balance -->
+        <div class="lp-bar-wrap" style="margin-bottom:2rem">
+          <div class="lp-bar-top">
+            <span>Your LP balance</span>
+            <span id="lpBarLabel2"></span>
+          </div>
+          <div class="lp-bar-track">
+            <div class="lp-bar-fill" id="lpBarFill2" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="rewards-grid" id="rewardsGrid"></div>
+
+      </section>
+
+      <!-- ── SETTINGS ────────────────────── -->
+      <section class="dash-section" id="sec-config">
+
+        <div class="section-head">
+          <h2>Settings</h2>
+          <p>Update your profile and preferences.</p>
+        </div>
+
+        <form id="configForm">
+          <div class="config-grid">
+
+            <div class="config-section-label">Personal info</div>
+
+            <div class="config-field">
+              <label for="cfgFirstName">First name</label>
+              <input type="text" id="cfgFirstName" name="firstName" autocomplete="given-name">
+            </div>
+
+            <div class="config-field">
+              <label for="cfgLastName">Last name</label>
+              <input type="text" id="cfgLastName" name="lastName" autocomplete="family-name">
+            </div>
+
+            <div class="config-field">
+              <label for="cfgEmail">Email address</label>
+              <input type="email" id="cfgEmail" name="email" autocomplete="email">
+            </div>
+
+            <div class="config-field">
+              <label for="cfgPhone">Phone / WhatsApp</label>
+              <input type="tel" id="cfgPhone" name="phone" autocomplete="tel">
+            </div>
+
+            <div class="config-divider"></div>
+            <div class="config-section-label">Change password</div>
+
+            <div class="config-field">
+              <label for="cfgCurrentPwd">Current password</label>
+              <input type="password" id="cfgCurrentPwd" name="currentPassword"
+                     placeholder="••••••••••" autocomplete="current-password">
+            </div>
+
+            <div class="config-field">
+              <label for="cfgNewPwd">New password</label>
+              <input type="password" id="cfgNewPwd" name="newPassword"
+                     placeholder="Minimum 8 characters" autocomplete="new-password">
+            </div>
+
+            <div class="config-field full">
+              <button type="submit" class="btn-save">Save changes</button>
+            </div>
+
+          </div>
+        </form>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Error 500 Bar · Medellín, Colombia</p>
+  </footer>
+
+  <script src="/src/js/navbar.js"></script>
+  <script src="/src/js/easterEgg.js"></script>
+  <script src="/src/js/userDashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─────────────────────────────────────────
+   TOKENS — import tokens.css before this
+   ───────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--near-black);
+  color: var(--cream);
+  font-family: 'DM Sans', var(--font-body), sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+/* ─────────────────────────────────────────
+   NAVBAR
+   ───────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 64px;
+  background-color: #080402;
+  border-bottom: 1px solid rgba(242,232,213,.06);
+}
+
+/* Brand */
+.nav-brand {
+  font-family: 'Consolas', var(--font-display), monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  user-select: none;
+}
+.nav-brand-error { color: var(--cream); }
+.nav-brand-code  { color: var(--gold); }
+
+/* Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(242,232,213,.65);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color .2s, background .2s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--cream);
+  background: rgba(242,232,213,.06);
+}
+
+.nav-link.active {
+  color: var(--gold);
+}
+
+/* Active dot indicator */
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* CTA button */
+.nav-link.nav-cta {
+  background: var(--gold);
+  color: var(--near-black);
+  font-weight: 500;
+  padding: 0.45rem 1.2rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+.nav-link.nav-cta:hover {
+  background: #e09620;
+  color: var(--near-black);
+}
+.nav-link.nav-cta.active::after { display: none; }
+
+/* Foam strip */
+.nav-foam {
+  position: absolute;
+  bottom: -30px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.nav-foam-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}

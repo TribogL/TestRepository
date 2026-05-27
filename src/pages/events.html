@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Events — Error 500 Internal Server Bar. Themed nights, tech meetups, gaming tournaments and more.">
+  <meta name="keywords" content="Error 500, events, pub, Medellin, gaming, tech, beer">
+  <meta name="author" content="Julian Forero Villa">
+  <meta name="robots" content="index, follow">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+  <link rel="stylesheet" href="/src/styles/event.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>Events — Error 500 Bar</title>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <main>
+
+    <!-- ── Page header ──────────────────────── -->
+    <div class="events-header">
+      <h1>Upcoming Events</h1>
+      <p>Beer, code, gaming and music — there's always something happening at Error 500.</p>
+    </div>
+
+    <!-- ── Events grid ──────────────────────── -->
+    <section class="events-section" aria-label="Upcoming events">
+      <div class="events-grid" id="eventsContainer">
+        <!-- Populated by events.js -->
+      </div>
+    </section>
+
+    <!-- ── Lightweight form ──────────────────── -->
+    <section class="light-form-section" aria-label="Join the community">
+      <div class="light-form-inner">
+
+        <!-- Copy left -->
+        <div class="light-form-copy">
+          <h2>Stay in the loop</h2>
+          <p>
+            No account needed. Drop your email and we'll send you
+            invitations, early access and exclusive discounts — straight
+            to your inbox.
+          </p>
+        </div>
+
+        <!-- Form right -->
+        <form class="light-form" id="lightForm" novalidate>
+
+          <div class="field">
+            <label for="lightName">Your name</label>
+            <input
+              type="text"
+              id="lightName"
+              name="name"
+              placeholder="e.g. Andrés Martínez"
+              autocomplete="name"
+            >
+            <span class="field-error" id="lightNameError">Name is required.</span>
+          </div>
+
+          <div class="field">
+            <label for="lightEmail">Email address</label>
+            <input
+              type="email"
+              id="lightEmail"
+              name="email"
+              placeholder="you@email.com"
+              autocomplete="email"
+            >
+            <span class="field-error" id="lightEmailError">Please enter a valid email.</span>
+          </div>
+
+          <div class="field">
+            <label for="lightPhone">WhatsApp <span style="opacity:.4">(optional)</span></label>
+            <input
+              type="tel"
+              id="lightPhone"
+              name="phone"
+              placeholder="+57 300 000 0000"
+              autocomplete="tel"
+            >
+          </div>
+
+          <p class="interests-label">What are you interested in?</p>
+          <div class="interests-grid">
+            <label class="interest-item">
+              <input type="checkbox" class="interest-check" value="events" checked>
+              <span>📨 Event invites</span>
+            </label>
+            <label class="interest-item">
+              <input type="checkbox" class="interest-check" value="discounts" checked>
+              <span>🎁 Discounts</span>
+            </label>
+            <label class="interest-item">
+              <input type="checkbox" class="interest-check" value="menu">
+              <span>🍺 Menu updates</span>
+            </label>
+            <label class="interest-item">
+              <input type="checkbox" class="interest-check" value="tournaments">
+              <span>🏆 Tournaments</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-light-form" id="lightFormBtn">
+            Join the community 🍺
+          </button>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Error 500 Bar · Medellín, Colombia</p>
+  </footer>
+
+  <script src="/src/js/navbar.js"></script>
+  <script src="/src/js/easterEgg.js"></script>
+  <script type="module" src="/src/js/event.js"></script>
+
+</body>
+</html>

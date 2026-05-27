@@ -1,0 +1,62 @@
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+
+  <div class="nav-brand">
+    <span class="nav-brand-error">Error</span>
+    <span class="nav-brand-code">500</span>
+  </div>
+
+  <ul class="nav-links" role="list">
+    <li><a href="/index.html" class="nav-link" data-page="home">Home</a></li>
+    <li><a href="/src/pages/products.html" class="nav-link" data-page="products">Products</a></li>
+    <li><a href="/src/pages/events.html" class="nav-link" data-page="events">Events</a></li>
+    <li><a href="/src/pages/aboutUs.html" class="nav-link" data-page="about">About Us</a></li>
+    <li><a href="/src/pages/Reserve.html" class="nav-link" data-page="reserve">Reserve</a></li>
+    <li><a href="/src/pages/Login.html" class="nav-link nav-cta" data-page="login">Login</a></li>
+  </ul>
+
+  <!-- Realistic beer foam — SVG feTurbulence -->
+  <div class="nav-foam" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 48" preserveAspectRatio="none" class="nav-foam-svg">
+      <defs>
+        <!-- Turbulence filter makes edges look organic / irregular -->
+        <filter id="foam-filter" x="-5%" y="-50%" width="110%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="4" seed="8" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"
+            result="displaced" />
+          <feGaussianBlur in="displaced" stdDeviation="0.6" />
+        </filter>
+      </defs>
+
+      <!-- Base foam blob row — large overlapping ellipses -->
+      <g filter="url(#foam-filter)">
+        <ellipse cx="60" cy="48" rx="68" ry="34" fill="var(--cream)" opacity="0.92" />
+        <ellipse cx="175" cy="48" rx="82" ry="38" fill="var(--cream)" opacity="0.96" />
+        <ellipse cx="295" cy="48" rx="74" ry="32" fill="var(--cream)" opacity="0.90" />
+        <ellipse cx="415" cy="48" rx="88" ry="40" fill="var(--cream)" opacity="0.94" />
+        <ellipse cx="540" cy="48" rx="76" ry="35" fill="var(--cream)" opacity="0.91" />
+        <ellipse cx="660" cy="48" rx="84" ry="38" fill="var(--cream)" opacity="0.95" />
+        <ellipse cx="785" cy="48" rx="72" ry="33" fill="var(--cream)" opacity="0.90" />
+        <ellipse cx="905" cy="48" rx="86" ry="39" fill="var(--cream)" opacity="0.93" />
+        <ellipse cx="1030" cy="48" rx="78" ry="36" fill="var(--cream)" opacity="0.92" />
+        <ellipse cx="1155" cy="48" rx="82" ry="37" fill="var(--cream)" opacity="0.94" />
+        <ellipse cx="1280" cy="48" rx="74" ry="34" fill="var(--cream)" opacity="0.91" />
+        <ellipse cx="1395" cy="48" rx="70" ry="35" fill="var(--cream)" opacity="0.93" />
+
+        <!-- Second row — smaller, offset for depth -->
+        <ellipse cx="120" cy="48" rx="52" ry="26" fill="var(--cream)" opacity="0.70" />
+        <ellipse cx="240" cy="48" rx="60" ry="28" fill="var(--cream)" opacity="0.72" />
+        <ellipse cx="358" cy="48" rx="55" ry="24" fill="var(--cream)" opacity="0.68" />
+        <ellipse cx="478" cy="48" rx="62" ry="29" fill="var(--cream)" opacity="0.74" />
+        <ellipse cx="598" cy="48" rx="57" ry="26" fill="var(--cream)" opacity="0.70" />
+        <ellipse cx="720" cy="48" rx="63" ry="28" fill="var(--cream)" opacity="0.72" />
+        <ellipse cx="842" cy="48" rx="54" ry="25" fill="var(--cream)" opacity="0.68" />
+        <ellipse cx="965" cy="48" rx="61" ry="27" fill="var(--cream)" opacity="0.73" />
+        <ellipse cx="1088" cy="48" rx="58" ry="26" fill="var(--cream)" opacity="0.70" />
+        <ellipse cx="1210" cy="48" rx="64" ry="28" fill="var(--cream)" opacity="0.72" />
+        <ellipse cx="1335" cy="48" rx="56" ry="25" fill="var(--cream)" opacity="0.69" />
+        <ellipse cx="1440" cy="48" rx="52" ry="26" fill="var(--cream)" opacity="0.71" />
+      </g>
+    </svg>
+  </div>
+
+</nav>

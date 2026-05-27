@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel — Error 500 Bar">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Julian Forero Villa">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/navbar.css">
+ <link rel="stylesheet" href="/src/styles/dashboardshared.css">
+  <link rel="stylesheet" href="/src/styles/adminDashboard.css">
+  <link rel="icon" type="image/png" href="/public/icon/ERROR_500.ico">
+
+  <title>Admin Panel — Error 500 Bar</title>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- ── SIDEBAR ──────────────────────── -->
+    <aside class="dash-sidebar">
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="adminInitials">CG</div>
+        <div class="profile-name"   id="adminName">Camilo Gómez</div>
+        <span class="role-badge admin" id="adminRole">Administrator</span>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="#" data-section="sec-overview">
+            <span class="nav-icon">📊</span> Overview
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-reservations">
+            <span class="nav-icon">🪑</span> Reservations
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-orders">
+            <span class="nav-icon">📦</span> Orders
+          </a>
+        </li>
+        <li data-admin-only>
+          <a href="#" data-section="sec-products">
+            <span class="nav-icon">🍺</span> Products
+          </a>
+        </li>
+        <li data-admin-only>
+          <a href="#" data-section="sec-events">
+            <span class="nav-icon">📅</span> Events
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-users">
+            <span class="nav-icon">👥</span> Users
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sec-rewards">
+            <span class="nav-icon">🏆</span> Rewards LP
+          </a>
+        </li>
+        <li data-admin-only>
+          <a href="#" data-section="sec-config">
+            <span class="nav-icon">⚙️</span> Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-logout">
+        <a href="/src/pages/Login.html">
+          <span class="nav-icon">🚪</span> Sign out
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ─────────────────────────── -->
+    <main class="dash-main">
+
+      <!-- ── OVERVIEW ────────────────────── -->
+      <section class="dash-section" id="sec-overview">
+
+        <div class="section-head">
+          <h2>Overview</h2>
+          <p>Today's snapshot of Error 500 Bar.</p>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Reservations today</div>
+            <div class="kpi-value" id="kpiReservations">—</div>
+            <div class="kpi-change">+3 vs yesterday</div>
+          </div>
+          <div class="kpi-card" id="kpiRevenueCard">
+            <div class="kpi-label">Revenue today</div>
+            <div class="kpi-value" id="kpiRevenue">—</div>
+            <div class="kpi-change">+12%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active users</div>
+            <div class="kpi-value" id="kpiUsers">—</div>
+            <div class="kpi-change">+18 this week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Events this month</div>
+            <div class="kpi-value" id="kpiEvents">—</div>
+            <div class="kpi-change">2 upcoming</div>
+          </div>
+        </div>
+
+        <!-- Two col: chart + recent reservations -->
+        <div class="admin-two-col">
+
+          <div class="admin-panel">
+            <div class="admin-panel-title">📈 Reservations — last 7 days</div>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-title">⚡ Quick actions</div>
+            <div class="quick-actions">
+              <a href="#" class="quick-action-btn"
+                 onclick="switchSection('sec-reservations');return false">
+                <span class="qa-icon">🪑</span> Manage reservations
+              </a>
+              <a href="#" class="quick-action-btn"
+                 onclick="switchSection('sec-orders');return false">
+                <span class="qa-icon">📦</span> View today's orders
+              </a>
+              <a href="#" class="quick-action-btn" data-admin-only
+                 onclick="switchSection('sec-products');return false">
+                <span class="qa-icon">🍺</span> Edit products
+              </a>
+              <a href="#" class="quick-action-btn" data-admin-only
+                 onclick="switchSection('sec-events');return false">
+                <span class="qa-icon">📅</span> Manage events
+              </a>
+              <a href="#" class="quick-action-btn"
+                 onclick="switchSection('sec-rewards');return false">
+                <span class="qa-icon">🏆</span> Manage rewards LP
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent reservations -->
+        <div class="section-head" style="margin-bottom:1rem">
+          <h2 style="font-size:1rem">Recent reservations</h2>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Time</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="recentResList"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── RESERVATIONS ─────────────────── -->
+      <section class="dash-section" id="sec-reservations">
+
+        <div class="section-head">
+          <h2>Reservations</h2>
+          <p>All bookings — confirm or cancel.</p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search by name or ID…">
+          <div style="display:flex;gap:.5rem">
+            <span class="badge badge-pending" style="cursor:pointer">Pending</span>
+            <span class="badge badge-confirmed" style="cursor:pointer">Confirmed</span>
+          </div>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Phone</th>
+                <th>Date & Time</th><th>Guests</th>
+                <th>Section</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="allReservesBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── ORDERS ──────────────────────── -->
+      <section class="dash-section" id="sec-orders">
+
+        <div class="section-head">
+          <h2>Orders</h2>
+          <p>Manage and fulfill today's orders.</p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search by order ID or user…">
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Order</th><th>User</th><th>Products</th>
+                <th>Total</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── PRODUCTS (admin only) ─────────── -->
+      <section class="dash-section" id="sec-products">
+
+        <div class="section-head">
+          <h2>Products</h2>
+          <p>Manage the full catalogue — availability, pricing and details.</p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search products…">
+          <button class="btn-new">+ New product</button>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Category</th>
+                <th>Price</th><th>Available</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── EVENTS (admin only) ───────────── -->
+      <section class="dash-section" id="sec-events">
+
+        <div class="section-head">
+          <h2>Events</h2>
+          <p>Create, edit and monitor upcoming events.</p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search events…">
+          <button class="btn-new">+ New event</button>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Date</th>
+                <th>Spots</th><th>Price</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── USERS ───────────────────────── -->
+      <section class="dash-section" id="sec-users">
+
+        <div class="section-head">
+          <h2>Users</h2>
+          <p id="usersSubtitle">
+            Viewing registered users.
+          </p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search users…">
+          <button class="btn-new" data-admin-only>+ Add staff</button>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th>
+                <th>Role</th><th>LP</th><th>Joined</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── REWARDS LP ───────────────────── -->
+      <section class="dash-section" id="sec-rewards">
+
+        <div class="section-head">
+          <h2>Rewards LP</h2>
+          <p>Manage redeemable items for loyalty points.</p>
+        </div>
+
+        <div class="table-actions">
+          <input class="table-search" type="text" placeholder="Search rewards…">
+          <button class="btn-new" data-admin-only>+ New reward</button>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>LP Cost</th>
+                <th>Stock</th><th>Active</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="rewardsBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ── SETTINGS (admin only) ─────────── -->
+      <section class="dash-section" id="sec-config">
+
+        <div class="section-head">
+          <h2>Settings</h2>
+          <p>System configuration — admin access only.</p>
+        </div>
+
+        <div class="config-grid" style="max-width:680px">
+          <div class="config-section-label">Bar information</div>
+          <div class="config-field">
+            <label>Bar name</label>
+            <input type="text" value="Error 500 — Internal Server Bar">
+          </div>
+          <div class="config-field">
+            <label>Contact email</label>
+            <input type="email" value="hello@error500bar.com">
+          </div>
+          <div class="config-field">
+            <label>Phone</label>
+            <input type="tel" value="+57 604 500 0500">
+          </div>
+          <div class="config-field">
+            <label>Max LP per user</label>
+            <input type="number" value="1000000">
+          </div>
+          <div class="config-divider"></div>
+          <div class="config-section-label">LP rules</div>
+          <div class="config-field">
+            <label>LP per $ spent</label>
+            <input type="number" value="1" placeholder="e.g. 1 LP per 1000 COP">
+          </div>
+          <div class="config-field">
+            <label>Bonus LP on first purchase</label>
+            <input type="number" value="50">
+          </div>
+          <div class="config-field full">
+            <button class="btn-save">Save settings</button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Error 500 Bar · Admin Panel</p>
+  </footer>
+
+  <script src="/src/js/navbar.js"></script>
+  <script src="/src/js/adminDashboard.js"></script>
+
+</body>
+</html>

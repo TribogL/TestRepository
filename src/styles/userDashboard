@@ -1,0 +1,244 @@
+/* ─────────────────────────────────────────
+   userDashboard.css
+   Estilos exclusivos del dashboard de usuario.
+   Requiere tokens.css + dashboard-shared.css
+   ───────────────────────────────────────── */
+
+/* ── LP PROGRESS BAR ──────────────────────── */
+
+.lp-bar-wrap {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--dark-brown);
+  border: 1px solid rgba(242,232,213,.05);
+}
+
+.lp-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.6rem;
+}
+
+.lp-bar-top span:first-child {
+  font-size: 0.78rem;
+  color: rgba(242,232,213,.35);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.lp-bar-top span:last-child {
+  font-family: 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: rgba(242,232,213,.35);
+}
+
+.lp-bar-track {
+  height: 6px;
+  background: rgba(242,232,213,.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lp-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+  transition: width .6s ease;
+}
+
+/* ── UPCOMING BLOCK ───────────────────────── */
+
+.upcoming-block {
+  padding: 1rem 1.25rem;
+  background: var(--dark-brown);
+  border-left: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.upcoming-block .upcoming-label {
+  font-size: 0.7rem;
+  color: rgba(242,232,213,.3);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 0.25rem;
+}
+
+.upcoming-block .upcoming-detail {
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+
+/* ── REWARDS GRID ─────────────────────────── */
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: rgba(242,232,213,.05);
+}
+
+.reward-card {
+  background: var(--dark-brown);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: background .2s;
+  position: relative;
+}
+
+.reward-card:hover { background: #1a1208; }
+
+.reward-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform .25s;
+  transform-origin: left;
+}
+
+.reward-card:hover::before { transform: scaleX(1); }
+
+.reward-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: brightness(.85);
+}
+
+.reward-name {
+  font-family: 'Consolas', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.reward-desc {
+  font-size: 0.8rem;
+  color: rgba(242,232,213,.4);
+  line-height: 1.55;
+  font-weight: 300;
+  flex: 1;
+}
+
+.reward-cost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.reward-lp {
+  font-family: 'Consolas', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.btn-redeem {
+  padding: 0.4rem 0.9rem;
+  background: var(--gold);
+  color: var(--near-black);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.btn-redeem:hover    { background: #e09620; }
+.btn-redeem:disabled {
+  background: rgba(245,166,35,.2);
+  color: rgba(242,232,213,.3);
+  cursor: not-allowed;
+}
+
+.reward-stock     { font-size: 0.7rem; color: rgba(242,232,213,.25); }
+.reward-stock.low { color: #C8843A; }
+
+/* ── CONFIG FORM ──────────────────────────── */
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+.config-field          { display: flex; flex-direction: column; gap: 0.35rem; }
+.config-field.full     { grid-column: 1 / -1; }
+
+.config-field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(242,232,213,.55);
+}
+
+.config-field input,
+.config-field select {
+  padding: 0.62rem 0.85rem;
+  background: #0D0804;
+  border: 1px solid rgba(242,232,213,.08);
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.config-field input:focus      { border-color: rgba(245,166,35,.35); }
+.config-field input::placeholder { color: rgba(242,232,213,.18); }
+
+.config-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: rgba(242,232,213,.05);
+  margin: 0.5rem 0;
+}
+
+.config-section-label {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(242,232,213,.25);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: -0.5rem;
+}
+
+.btn-save {
+  padding: 0.65rem 1.75rem;
+  background: var(--gold);
+  color: var(--near-black);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .2s;
+  margin-top: 0.5rem;
+}
+.btn-save:hover { background: #e09620; }
+
+/* ── RESPONSIVE ───────────────────────────── */
+
+@media (max-width: 500px) {
+  .rewards-grid  { grid-template-columns: 1fr; }
+  .config-grid   { grid-template-columns: 1fr; }
+  .config-field.full { grid-column: 1; }
+}

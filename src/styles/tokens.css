@@ -1,0 +1,47 @@
+/* tokens.css */
+
+:root {
+  /* Primitivos — nombres reales */
+  --gold:       #F5A623;
+  --copper:     #A63D2F;
+  --dark-red:   #6B1F12;
+  --near-black: #0D0804;
+  --dark-brown: #1C1008;
+  --cream:      #F2E8D5;
+  --pale-gold:  #EDD98A;
+  --irish:      #1B4D3E;
+  --brown-gray: #4B3B2A;
+
+  /* ── Tipografía */
+  --font-display: 'Consolas', monospace;
+  --font-body:    'Calibri', sans-serif;
+
+  /* ── Espaciado */
+  --spacing-sm:  0.5rem;
+  --spacing-md:  1rem;
+  --spacing-lg:  2rem;
+
+  /* ── Bordes */
+  --radius-card: 6px;
+}/* themes.css */
+:root {
+  /* Primitivos — nombres reales */
+  --gold:       #F5A623;
+  --copper:     #A63D2F;
+  --dark-red:   #6B1F12;
+  --near-black: #0D0804;
+  --dark-brown: #1C1008;
+  --cream:      #F2E8D5;
+  --pale-gold:  #EDD98A;
+  --irish:      #1B4D3E;
+}
+
+.theme-lager   { --bg: var(--cream);      --accent: var(--gold);    --text: var(--dark-brown); }
+.theme-red-ale { --bg: var(--dark-red);   --accent: var(--copper);  --text: var(--cream); }
+.theme-stout   { --bg: var(--near-black); --accent: var(--gold);    --text: var(--cream); }
+.theme-wheat   { --bg: var(--pale-gold);  --accent: var(--irish);   --text: var(--dark-brown); }
+.theme-craft   { --bg: var(--near-black); --accent: var(--gold);    --text: var(--cream); }
+.theme-pixel {
+  --font-display: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+}

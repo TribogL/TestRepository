@@ -1,0 +1,331 @@
+/* Menu Styles */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─────────────────────────────────────────
+   Importa tokens.css antes de este archivo
+   ───────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', var(--font-body), sans-serif;
+  background-color: var(--near-black);
+  color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── MAIN ─────────────────────────────────── */
+
+main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 3.5rem 2rem;
+  animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── MENU HEADER ──────────────────────────── */
+
+.menu-header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.menu-header h1 {
+  font-family: 'Consolas', var(--font-display), monospace;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -.01em;
+}
+
+.menu-header h1::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--copper);
+  margin: 0.75rem auto 0;
+}
+
+.menu-header p {
+  margin-top: 1rem;
+  color: rgba(242,232,213,.45);
+  font-weight: 300;
+  font-size: 0.95rem;
+}
+
+/* ── TABS ─────────────────────────────────── */
+
+.tabs-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.tab-button {
+  border: 1px solid rgba(245,166,35,.2);
+  background: var(--dark-brown);
+  color: rgba(242,232,213,.55);
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  border-color: rgba(245,166,35,.5);
+  color: var(--cream);
+}
+
+.tab-button.active {
+  background: var(--gold);
+  color: var(--near-black);
+  border-color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── MENU GRID ────────────────────────────── */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: rgba(242,232,213,.06);
+}
+
+/* ── CARD ─────────────────────────────────── */
+
+.menu-card {
+  background: var(--dark-brown);
+  overflow: hidden;
+  transition: background 0.2s, transform 0.2s;
+  position: relative;
+}
+
+.menu-card:hover {
+  background: #221508;
+}
+
+/* Accent bar — color por categoría se maneja desde JS via data-category */
+.menu-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gold);
+}
+
+/* ── CARD IMAGE ───────────────────────────── */
+
+.menu-card-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #1a0e05;
+  position: relative;
+}
+
+.menu-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+  filter: brightness(.92) saturate(.95);
+}
+
+.menu-card:hover .menu-card-image img {
+  transform: scale(1.04);
+  filter: brightness(1) saturate(1.05);
+}
+
+/* ── CARD CONTENT ─────────────────────────── */
+
+.menu-card-content {
+  padding: 1.25rem 1.25rem 1.4rem 1.5rem;
+}
+
+.menu-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  min-height: 24px;
+}
+
+.menu-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.menu-card h3 {
+  font-family: 'Consolas', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--cream);
+  letter-spacing: -.01em;
+}
+
+.menu-card .price {
+  font-family: 'Consolas', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.menu-card p {
+  font-size: 0.875rem;
+  color: rgba(242,232,213,.5);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── STAR RATING ──────────────────────────── */
+
+.menu-card-stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: .05em;
+  margin-bottom: 0.5rem;
+}
+
+.star-empty { color: rgba(245,166,35,.25); }
+
+/* ── BADGES ───────────────────────────────── */
+
+.featured-badge,
+.unavailable-badge,
+.size-badge,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.featured-badge {
+  background: var(--gold);
+  color: var(--near-black);
+  font-weight: 500;
+}
+
+.unavailable-badge {
+  background: var(--copper);
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* ── SIZES ────────────────────────────────── */
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.size-badge {
+  background: rgba(245,166,35,.08);
+  color: rgba(242,232,213,.65);
+  border: 1px solid rgba(245,166,35,.18);
+}
+/* ── TICKET INFO (solo en categoría Tickets) ── */
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  background: rgba(123,79,212,.08);
+  border-left: 2px solid #7B4FD4;
+  border-radius: 0 4px 4px 0;
+}
+
+.ticket-date {
+  font-size: 0.78rem;
+  color: rgba(242,232,213,.55);
+}
+
+.ticket-spots {
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+/* ── TAGS ─────────────────────────────────── */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.tag {
+  background: rgba(242,232,213,.05);
+  color: rgba(242,232,213,.45);
+  border: 1px solid rgba(242,232,213,.08);
+  text-transform: capitalize;
+}
+
+/* ── UNAVAILABLE STATE ────────────────────── */
+
+.is-unavailable { opacity: 0.55; }
+.is-unavailable .menu-card-image img { filter: grayscale(.6) brightness(.7); }
+
+/* ── EMPTY STATE ──────────────────────────── */
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem;
+  background: var(--dark-brown);
+  color: rgba(242,232,213,.4);
+  border: 1px solid rgba(245,166,35,.1);
+  font-style: italic;
+}
+
+/* ── FOOTER ───────────────────────────────── */
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.78rem;
+  color: rgba(242,232,213,.25);
+  border-top: 1px solid rgba(242,232,213,.06);
+}
+
+/* ── RESPONSIVE ───────────────────────────── */
+
+@media (max-width: 768px) {
+  main { padding: 2.5rem 1rem; }
+  .tabs-container { justify-content: flex-start; }
+  .menu-card-image { height: 160px; }
+}
+
+@media (max-width: 600px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .tab-button { width: 100%; text-align: center; }
+  .menu-card-content { padding: 1rem 1rem 1.2rem 1.25rem; }
+}

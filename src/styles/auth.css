@@ -1,0 +1,410 @@
+/* ─────────────────────────────────────────
+   auth.css — Login & Register compartido
+   Requiere tokens.css cargado antes
+   ───────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', var(--font-body), sans-serif;
+  background-color: var(--near-black);
+  color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── LAYOUT SPLIT ─────────────────────────── */
+
+.auth-wrapper {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 64px);
+}
+
+/* ── PANEL IZQUIERDO — branding ───────────── */
+
+.auth-brand {
+  background: #060402;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orbes decorativos */
+.auth-brand::before,
+.auth-brand::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.auth-brand::before {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(163,61,47,.10) 0%, transparent 70%);
+  top: -120px; right: -80px;
+}
+.auth-brand::after {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(245,166,35,.07) 0%, transparent 70%);
+  bottom: -60px; left: -60px;
+}
+
+.auth-brand-title {
+  font-family: 'Consolas', var(--font-display), monospace;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-title .word-error { color: var(--cream); }
+.auth-brand-title .word-code  { color: var(--gold); display: block; }
+
+.auth-brand-divider {
+  width: 48px; height: 2px;
+  background: var(--copper);
+  margin: 1.5rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-sub {
+  font-family: 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: rgba(242,232,213,.4);
+  letter-spacing: .06em;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-quote {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: rgba(242,232,213,.35);
+  font-style: italic;
+  line-height: 1.7;
+  max-width: 320px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── PANEL DERECHO — formulario ───────────── */
+
+.auth-form-panel {
+  background: var(--dark-brown);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3.5rem;
+  border-left: 1px solid rgba(242,232,213,.05);
+}
+
+.auth-form-header {
+  margin-bottom: 2rem;
+}
+
+.auth-form-header h1 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+
+.auth-form-header p {
+  font-size: 0.875rem;
+  color: rgba(242,232,213,.4);
+  font-weight: 300;
+}
+
+.auth-divider {
+  height: 1px;
+  background: rgba(242,232,213,.06);
+  margin-bottom: 1.75rem;
+}
+
+/* ── CAMPOS ───────────────────────────────── */
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(242,232,213,.7);
+  margin-bottom: 0.4rem;
+  letter-spacing: .02em;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap .input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+  opacity: .5;
+}
+
+.input-wrap input {
+  width: 100%;
+  padding: 0.65rem 0.9rem 0.65rem 2.4rem;
+  background: #0D0804;
+  border: 1px solid rgba(242,232,213,.08);
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+
+/* Campo sin ícono */
+.input-wrap input.no-icon {
+  padding-left: 0.9rem;
+}
+
+.input-wrap input::placeholder { color: rgba(242,232,213,.2); }
+
+.input-wrap input:focus {
+  border-color: rgba(245,166,35,.4);
+  box-shadow: 0 0 0 3px rgba(245,166,35,.08);
+}
+
+/* Estado de error */
+.input-wrap input.is-error { border-color: var(--copper); }
+.field-error {
+  font-size: 0.75rem;
+  color: var(--copper);
+  margin-top: 0.3rem;
+  display: none;
+}
+.field-error.visible { display: block; }
+
+/* ── FORGOT / LINKS ───────────────────────── */
+
+.field-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.3rem;
+}
+
+.link-subtle {
+  font-size: 0.78rem;
+  color: rgba(245,166,35,.65);
+  text-decoration: none;
+  transition: color .2s;
+}
+.link-subtle:hover { color: var(--gold); }
+
+/* ── BOTÓN PRINCIPAL ──────────────────────── */
+
+.btn-auth {
+  width: 100%;
+  padding: 0.78rem;
+  background: var(--gold);
+  color: var(--near-black);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background .2s, transform .15s;
+  letter-spacing: .02em;
+}
+.btn-auth:hover    { background: #e09620; }
+.btn-auth:active   { transform: scale(.98); }
+.btn-auth:disabled { background: rgba(245,166,35,.3); cursor: not-allowed; }
+
+/* ── SEPARADOR OR ─────────────────────────── */
+
+.auth-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+}
+.auth-separator span {
+  font-size: 0.78rem;
+  color: rgba(242,232,213,.25);
+  white-space: nowrap;
+}
+.auth-separator::before,
+.auth-separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(242,232,213,.06);
+}
+
+/* ── BOTÓN GOOGLE ─────────────────────────── */
+
+.btn-google {
+  width: 100%;
+  padding: 0.72rem;
+  background: transparent;
+  border: 1px solid rgba(242,232,213,.1);
+  border-radius: 4px;
+  color: rgba(242,232,213,.65);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: border-color .2s, background .2s;
+}
+.btn-google:hover {
+  border-color: rgba(242,232,213,.22);
+  background: rgba(242,232,213,.03);
+  color: var(--cream);
+}
+
+/* ── CHECKBOX ─────────────────────────────── */
+
+.checkbox-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  appearance: none;
+  width: 16px; height: 16px;
+  min-width: 16px;
+  background: #0D0804;
+  border: 1px solid rgba(242,232,213,.15);
+  border-radius: 3px;
+  cursor: pointer;
+  margin-top: 1px;
+  transition: background .15s, border-color .15s;
+  position: relative;
+}
+
+.checkbox-wrap input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.checkbox-wrap input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: var(--near-black);
+  font-weight: 700;
+}
+
+.checkbox-wrap label {
+  font-size: 0.8rem;
+  color: rgba(242,232,213,.45);
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.checkbox-wrap label a {
+  color: rgba(245,166,35,.7);
+  text-decoration: none;
+}
+.checkbox-wrap label a:hover { color: var(--gold); }
+
+/* ── FOOTER DEL FORM ──────────────────────── */
+
+.auth-form-footer {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: rgba(242,232,213,.35);
+  text-align: center;
+}
+
+.auth-form-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+.auth-form-footer a:hover { text-decoration: underline; }
+
+.auth-admin-note {
+  margin-top: 1rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(163,61,47,.08);
+  border: 1px solid rgba(163,61,47,.15);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: rgba(242,232,213,.3);
+  text-align: center;
+}
+
+/* ── BENEFITS (Register) ──────────────────── */
+
+.auth-benefits {
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-benefits-title {
+  font-size: 0.72rem;
+  color: rgba(242,232,213,.3);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 0.85rem;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.4rem;
+  background: rgba(242,232,213,.03);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+}
+
+.benefit-item span:first-child { font-size: 1rem; }
+.benefit-item span:last-child  {
+  font-size: 0.82rem;
+  color: rgba(242,232,213,.55);
+}
+
+/* ── RESPONSIVE ───────────────────────────── */
+
+@media (max-width: 768px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    padding: 3rem 1.5rem 2rem;
+    min-height: auto;
+  }
+  .auth-brand-quote { display: none; }
+  .auth-benefits    { display: none; }
+  .auth-form-panel  { padding: 2rem 1.5rem 3rem; }
+  .field-row        { grid-template-columns: 1fr; }
+}
